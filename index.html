@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Автомойка «Парадокси» в Санкт-Петербурге — комплексная мойка за 35 минут без очередей</title>
+  <meta name="description" content="Автомойка «Парадокси» на Московском проспекте, 139 (Санкт-Петербург). Бесконтактная 2-фазная мойка, уборка салона, чернение резины или жидкий воск в подарок при первом визите." />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Автомойка «Парадокси» — Санкт-Петербург, Московский пр., 139" />
+  <meta property="og:description" content="Комплексная мойка за 35 минут без очередей. Чернение резины или жидкий воск в подарок при первом визите." />
+  <meta property="og:image" content="./images/hero.jpg" />
+  <meta property="og:url" content="https://zeytankza.github.io/paradoxy-wash/" />
+
+  <!-- Fonts with full Cyrillic support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS 3.4 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Unbounded', 'sans-serif'],
+            sans: ['Manrope', 'sans-serif'],
+          },
+          colors: {
+            titan: '#07090D',
+            graphite: '#111620',
+            steel: '#192130',
+            electric: '#2563EB',
+            azure: '#0EA5E9',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Leaflet Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <style>
+    body {
+      background-color: #07090D;
+      color: #F8FAFC;
+      font-family: 'Manrope', sans-serif;
+    }
+    .scrollbar-none::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-none {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Обязательное отключение флага и копирайта Leaflet */
+    .leaflet-control-attribution,
+    .leaflet-attribution-flag {
+      display: none !important;
+    }
+    .leaflet-tile-pane {
+      filter: invert(90%) hue-rotate(180deg) brightness(95%) contrast(90%);
+    }
+    .before-filter {
+      filter: brightness(0.68) contrast(0.86) saturate(0.45) sepia(0.18);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white pb-20 md:pb-0">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-titan/90 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          </svg>
+        </span>
+        <span class="font-display font-bold text-base sm:text-lg tracking-tight text-white whitespace-nowrap">ПАРАДОКСИ</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-200">
+        <a href="#services" class="hover:text-sky-400 transition-colors whitespace-nowrap">Услуги и цены</a>
+        <a href="#calculator" class="hover:text-sky-400 transition-colors whitespace-nowrap">Калькулятор</a>
+        <a href="#quiz" class="hover:text-sky-400 transition-colors whitespace-nowrap">Подбор мойки</a>
+        <a href="#reviews" class="hover:text-sky-400 transition-colors whitespace-nowrap">Отзывы</a>
+        <a href="#contacts" class="hover:text-sky-400 transition-colors whitespace-nowrap">Контакты</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="tel:+78126401939" class="hidden sm:inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-sky-400 transition-colors whitespace-nowrap">
+          <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          +7 (812) 640-19-39
+        </a>
+        <a href="#booking" class="inline-flex items-center justify-center min-h-[44px] px-4 sm:px-5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold transition-colors whitespace-nowrap">
+          Записаться
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="relative overflow-hidden border-b border-slate-800/80">
+      <div class="absolute inset-0 z-0">
+        <img
+          src="./images/hero.jpg"
+          alt="Бесконтактная мойка автомобиля активной пеной в автомойке Парадокси"
+          class="w-full h-full object-cover object-center opacity-35"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-titan via-titan/90 to-titan/55"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-700 text-xs sm:text-sm font-semibold text-sky-300 mb-6">
+            <svg class="w-4 h-4 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>Санкт-Петербург, Московский проспект, 139 (м. Электросила)</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-tight text-white leading-[1.12] mb-6">
+            Автомойка «Парадокси»: чистый кузов и салон за <span class="text-sky-400">35 минут</span> без очереди
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-200 leading-relaxed mb-8 max-w-2xl">
+            Запишитесь на точное время в один из 4 тёплых боксов. Используем pH-нейтральную 2-фазную пену, осмос-воду без разводов и турбосушку.
+          </p>
+
+          <!-- Lead magnet box -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-graphite/95 border border-sky-500/40 mb-8 max-w-2xl flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 shrink-0">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 12 20 22 4 22 4 12"/>
+                <rect width="20" height="5" x="2" y="7"/>
+                <line x1="12" x2="12" y1="22" y2="7"/>
+                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+                <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm sm:text-base font-bold text-white">Подарок при первом визите на ваш выбор</p>
+              <p class="text-sm text-slate-200">Чернение резины или покрытие кузова жидким воском бесплатно при заказе комплексной мойки.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3.5">
+            <a href="#booking" class="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-base transition-colors">
+              <span>Записаться с подарком</span>
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="#calculator" class="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-xl bg-steel hover:bg-slate-700 border border-slate-700 text-white font-semibold text-base transition-colors">
+              <span>Рассчитать цену по классу авто</span>
+            </a>
+          </div>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-3 gap-4 sm:gap-8 mt-10 pt-8 border-t border-slate-800/90 max-w-2xl">
+            <div>
+              <div class="font-display text-xl sm:text-2xl font-bold text-white">35 мин</div>
+              <div class="text-xs sm:text-sm text-slate-300 mt-1">среднее время комплекса</div>
+            </div>
+            <div>
+              <div class="font-display text-xl sm:text-2xl font-bold text-white">4 бокса</div>
+              <div class="text-xs sm:text-sm text-slate-300 mt-1">запись строго ко времени</div>
+            </div>
+            <div>
+              <div class="font-display text-xl sm:text-2xl font-bold text-white">08–23</div>
+              <div class="text-xs sm:text-sm text-slate-300 mt-1">ежедневно без выходных</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 STANDARDS / PERSONAS -->
+    <section class="py-12 sm:py-16 border-b border-slate-800/70 bg-graphite/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div class="p-6 rounded-2xl bg-graphite border border-slate-800">
+            <div class="w-10 h-10 rounded-xl bg-blue-600/15 text-sky-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-base font-bold text-white mb-2">Без живой очереди</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Бронируете слот на сайте — ворота бокса открываются ровно к вашему приезду, задержка не более 5 минут.</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-graphite border border-slate-800">
+            <div class="w-10 h-10 rounded-xl bg-blue-600/15 text-sky-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-base font-bold text-white mb-2">Безопасно для хрома и ЛКП</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">2-фазная химия Koch Chemie с нейтральным pH и чистые микрофибры под каждый элемент — без царапин и мутных молдингов.</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-graphite border border-slate-800">
+            <div class="w-10 h-10 rounded-xl bg-blue-600/15 text-sky-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-base font-bold text-white mb-2">Фиксированный прайс</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Цена зависит только от класса автомобиля и выбранного пакета. Стоимость озвучивается до заезда в бокс.</p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-graphite border border-slate-800">
+            <div class="w-10 h-10 rounded-xl bg-blue-600/15 text-sky-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-base font-bold text-white mb-2">Тёплая зона ожидания</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Панорамное окно в бокс, стабильный Wi-Fi и зерновой кофе, пока мастера приводят автомобиль в порядок.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES CAROUSEL -->
+    <section id="services" class="py-14 sm:py-20 border-b border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Прайс-лист</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">Услуги и цены автомойки</h2>
+            <p class="text-sm text-slate-300 mt-2 md:hidden">Листайте карточки свайпом вправо →</p>
+          </div>
+          <div class="flex items-center gap-2.5 self-start sm:self-auto">
+            <button
+              type="button"
+              onclick="scrollCarousel('services-carousel', -1)"
+              aria-label="Предыдущая услуга"
+              class="w-11 h-11 rounded-full bg-steel hover:bg-blue-600 border border-slate-700 flex items-center justify-center text-white transition-colors"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button
+              type="button"
+              onclick="scrollCarousel('services-carousel', 1)"
+              aria-label="Следующая услуга"
+              class="w-11 h-11 rounded-full bg-steel hover:bg-blue-600 border border-slate-700 flex items-center justify-center text-white transition-colors"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="services-carousel" class="flex overflow-x-auto snap-x snap-mandatory scrollbar-none gap-5 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0">
+          <!-- Card 1 -->
+          <article class="snap-start shrink-0 w-[84%] sm:w-[360px] rounded-2xl bg-graphite border border-slate-800 overflow-hidden flex flex-col">
+            <div class="h-48 overflow-hidden bg-slate-900">
+              <img src="./images/service-2phase.jpg" alt="Бесконтактная 2-фазная мойка кузова" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-display text-lg font-bold text-white">2-фазная мойка кузова</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-800 text-sky-300 whitespace-nowrap">25 мин</span>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed mb-5 flex-1">
+                Первичная бесконтактная пена, ручная мойка крупнопористой губкой, очистка порогов и проёмов, сушка турбовоздухом и микрофиброй.
+              </p>
+              <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
+                <div>
+                  <span class="text-xs text-slate-400 block">Седан / Кроссовер</span>
+                  <span class="font-display text-xl font-bold text-white">от 850 ₽</span>
+                </div>
+                <a href="#booking" onclick="selectServiceInForm('2-фазная мойка кузова')" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold transition-colors">
+                  Выбрать
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="snap-start shrink-0 w-[84%] sm:w-[360px] rounded-2xl bg-graphite border border-sky-500/40 overflow-hidden flex flex-col">
+            <div class="h-48 overflow-hidden bg-slate-900 relative">
+              <img src="./images/service-complex.jpg" alt="Комплексная мойка кузова и салона" class="w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold">Хит записи</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-display text-lg font-bold text-white">Комплекс «Парадокси»</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-800 text-sky-300 whitespace-nowrap">35 мин</span>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed mb-5 flex-1">
+                2-фазная мойка кузова, ковриков и арок, пылесос салона, влажная уборка пластика и стёкол изнутри + подарок на выбор.
+              </p>
+              <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
+                <div>
+                  <span class="text-xs text-slate-400 block">Седан / Кроссовер</span>
+                  <span class="font-display text-xl font-bold text-sky-400">от 1 450 ₽</span>
+                </div>
+                <a href="#booking" onclick="selectServiceInForm('Комплекс «Парадокси» + подарок')" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold transition-colors">
+                  Выбрать
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="snap-start shrink-0 w-[84%] sm:w-[360px] rounded-2xl bg-graphite border border-slate-800 overflow-hidden flex flex-col">
+            <div class="h-48 overflow-hidden bg-slate-900">
+              <img src="./images/service-interior.jpg" alt="Уборка и пылесос салона автомобиля" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-display text-lg font-bold text-white">Экспресс-уборка салона</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-800 text-sky-300 whitespace-nowrap">20 мин</span>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed mb-5 flex-1">
+                Глубокий пылесос пола, сидений и багажника, протирка панели и дверных карт матовым антистатиком, чистка стёкол.
+              </p>
+              <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
+                <div>
+                  <span class="text-xs text-slate-400 block">Любой класс</span>
+                  <span class="font-display text-xl font-bold text-white">от 700 ₽</span>
+                </div>
+                <a href="#booking" onclick="selectServiceInForm('Экспресс-уборка салона')" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold transition-colors">
+                  Выбрать
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="snap-start shrink-0 w-[84%] sm:w-[360px] rounded-2xl bg-graphite border border-slate-800 overflow-hidden flex flex-col">
+            <div class="h-48 overflow-hidden bg-slate-900">
+              <img src="./images/service-wheels.jpg" alt="Мойка дисков и чернение резины" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-display text-lg font-bold text-white">Диски + чернение резины</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-800 text-sky-300 whitespace-nowrap">15 мин</span>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed mb-5 flex-1">
+                Удаление колодочной пыли и металлических вкраплений безкислотным очистителем, матовое чернение шин с защитой от пыли.
+              </p>
+              <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
+                <div>
+                  <span class="text-xs text-slate-400 block">4 колеса</span>
+                  <span class="font-display text-xl font-bold text-white">550 ₽</span>
+                </div>
+                <a href="#booking" onclick="selectServiceInForm('Очистка дисков + чернение резины')" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold transition-colors">
+                  Выбрать
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="snap-start shrink-0 w-[84%] sm:w-[360px] rounded-2xl bg-graphite border border-slate-800 overflow-hidden flex flex-col">
+            <div class="h-48 overflow-hidden bg-slate-900">
+              <img src="./images/service-dryclean.jpg" alt="Локальная химчистка сидений автомобиля" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-display text-lg font-bold text-white">Химчистка элементов</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-800 text-sky-300 whitespace-nowrap">от 40 мин</span>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed mb-5 flex-1">
+                Выведение пятен кофе, соли и реагентов с сидений, ковролина и подлокотников экстрактором с быстрой сушкой.
+              </p>
+              <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
+                <div>
+                  <span class="text-xs text-slate-400 block">1 место / элемент</span>
+                  <span class="font-display text-xl font-bold text-white">от 900 ₽</span>
+                </div>
+                <a href="#booking" onclick="selectServiceInForm('Локальная химчистка элемента салона')" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold transition-colors">
+                  Выбрать
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="snap-start shrink-0 w-[84%] sm:w-[360px] rounded-2xl bg-graphite border border-slate-800 overflow-hidden flex flex-col">
+            <div class="h-48 overflow-hidden bg-slate-900">
+              <img src="./images/service-wax.jpg" alt="Нанесение защитного воска и антидождя" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="font-display text-lg font-bold text-white">Воск + «Антидождь»</h3>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-800 text-sky-300 whitespace-nowrap">20 мин</span>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed mb-5 flex-1">
+                Гидрофобное покрытие кузова и лобового стекла для питерской погоды — вода и грязь скатываются на скорости от 60 км/ч.
+              </p>
+              <div class="pt-4 border-t border-slate-800 flex items-center justify-between">
+                <div>
+                  <span class="text-xs text-slate-400 block">Защита до 3 мес.</span>
+                  <span class="font-display text-xl font-bold text-white">от 1 100 ₽</span>
+                </div>
+                <a href="#booking" onclick="selectServiceInForm('Твёрдый воск + Антидождь')" class="inline-flex items-center justify-center min-h-[44px] px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold transition-colors">
+                  Выбрать
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALCULATOR + BEFORE/AFTER -->
+    <section id="calculator" class="py-14 sm:py-20 border-b border-slate-800/70 bg-graphite/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Calculator -->
+        <div class="lg:col-span-6 p-6 sm:p-8 rounded-2xl bg-graphite border border-slate-800">
+          <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Прозрачный расчёт</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-2 mb-6">Калькулятор стоимости</h2>
+
+          <!-- Class -->
+          <div class="mb-6">
+            <label class="block text-sm font-semibold text-slate-200 mb-3">1. Класс автомобиля</label>
+            <div class="grid grid-cols-3 gap-2.5">
+              <button type="button" data-car-class="sedan" class="car-class-btn min-h-[48px] px-3 py-2 rounded-xl border text-xs sm:text-sm font-bold transition-colors bg-blue-600 border-blue-500 text-white">
+                Седан / Хэтчбек
+              </button>
+              <button type="button" data-car-class="crossover" class="car-class-btn min-h-[48px] px-3 py-2 rounded-xl border text-xs sm:text-sm font-bold transition-colors bg-steel border-slate-700 text-slate-200 hover:border-slate-500">
+                Кроссовер
+              </button>
+              <button type="button" data-car-class="suv" class="car-class-btn min-h-[48px] px-3 py-2 rounded-xl border text-xs sm:text-sm font-bold transition-colors bg-steel border-slate-700 text-slate-200 hover:border-slate-500">
+                Внедорожник
+              </button>
+            </div>
+          </div>
+
+          <!-- Base package -->
+          <div class="mb-6">
+            <label class="block text-sm font-semibold text-slate-200 mb-3">2. Базовый пакет</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button type="button" data-pkg="2phase" class="pkg-btn min-h-[48px] px-4 py-2.5 rounded-xl border text-left transition-colors bg-steel border-slate-700 text-slate-200 hover:border-slate-500">
+                <span class="block text-sm font-bold">2-фазная мойка</span>
+                <span class="block text-xs text-slate-400">Кузов + пороги + сушка</span>
+              </button>
+              <button type="button" data-pkg="complex" class="pkg-btn min-h-[48px] px-4 py-2.5 rounded-xl border text-left transition-colors bg-blue-600/20 border-sky-400 text-white">
+                <span class="block text-sm font-bold">Комплекс «Парадокси»</span>
+                <span class="block text-xs text-sky-300">Кузов + салон + подарок</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Extras -->
+          <div class="mb-6">
+            <label class="block text-sm font-semibold text-slate-200 mb-3">3. Дополнительные опции</label>
+            <div class="space-y-2.5">
+              <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-steel/60 border border-slate-800 cursor-pointer min-h-[48px]">
+                <span class="flex items-center gap-3 text-sm text-slate-200">
+                  <input type="checkbox" class="calc-extra w-5 h-5 rounded accent-blue-600" data-price="400" data-name="Обезжиривание кузова (битум)" />
+                  <span>Обезжиривание кузова от битума</span>
+                </span>
+                <span class="text-sm font-bold text-white whitespace-nowrap">+400 ₽</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-steel/60 border border-slate-800 cursor-pointer min-h-[48px]">
+                <span class="flex items-center gap-3 text-sm text-slate-200">
+                  <input type="checkbox" class="calc-extra w-5 h-5 rounded accent-blue-600" data-price="650" data-name="Антидождь на переднюю полусферу" />
+                  <span>«Антидождь» на лобовое и передние стёкла</span>
+                </span>
+                <span class="text-sm font-bold text-white whitespace-nowrap">+650 ₽</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-steel/60 border border-slate-800 cursor-pointer min-h-[48px]">
+                <span class="flex items-center gap-3 text-sm text-slate-200">
+                  <input type="checkbox" class="calc-extra w-5 h-5 rounded accent-blue-600" data-price="300" data-name="Уборка багажника пылесосом" />
+                  <span>Уборка багажного отсека</span>
+                </span>
+                <span class="text-sm font-bold text-white whitespace-nowrap">+300 ₽</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Total -->
+          <div class="p-5 rounded-xl bg-titan border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-xs text-slate-400">Предварительная стоимость:</div>
+              <div id="calc-total" class="font-display text-3xl font-bold text-sky-400 mt-0.5">1 450 ₽</div>
+              <div class="text-xs text-slate-400 mt-1">+ подарок: чернение резины или жидкий воск</div>
+            </div>
+            <a href="#booking" onclick="applyCalcToForm()" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition-colors whitespace-nowrap">
+              Закрепить цену
+            </a>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-3">
+            * Расчёт носит ознакомительный характер (ст. 437 ГК РФ). При сильном загрязнении (глина, реагенты) мастер согласует объём работ до начала мойки.
+          </p>
+        </div>
+
+        <!-- Before / After on the SAME vehicle -->
+        <div class="lg:col-span-6 p-6 sm:p-8 rounded-2xl bg-graphite border border-slate-800">
+          <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Результат в 1 касание</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-2 mb-3">Сравните «До» и «После»</h2>
+          <p class="text-sm text-slate-300 mb-6">
+            Передвигайте ползунок, чтобы увидеть разницу глубины цвета и блеска одного и того же автомобиля после 2-фазной мойки и жидкого воска.
+          </p>
+
+          <div id="ba-container" class="relative w-full h-72 sm:h-96 rounded-2xl overflow-hidden select-none border border-slate-700 bg-slate-900">
+            <!-- AFTER layer -->
+            <img
+              src="./images/ba-car.jpg"
+              alt="Автомобиль после комплексной мойки и воска в Парадокси"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-lg bg-blue-600/90 text-white text-xs font-bold z-10">ПОСЛЕ</span>
+
+            <!-- BEFORE layer (exact same car/angle with matte road haze overlay) -->
+            <div id="ba-before" class="absolute inset-0 overflow-hidden" style="width: 50%;">
+              <img
+                src="./images/ba-car.jpg"
+                alt="Автомобиль до мойки: дорожный налёт и помутнение лака"
+                class="absolute inset-0 w-full h-full object-cover before-filter max-w-none"
+                id="ba-before-img"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-stone-900/45 via-transparent to-stone-900/20"></div>
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-slate-900/90 text-slate-200 text-xs font-bold z-10">ДО МОЙКИ</span>
+            </div>
+
+            <!-- Divider line -->
+            <div id="ba-handle" class="absolute top-0 bottom-0 w-0.5 bg-white z-20 pointer-events-none" style="left: 50%;">
+              <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-blue-600 border-2 border-white flex items-center justify-center text-white shadow-lg">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m9 18-6-6 6-6"/><path d="m15 6 6 6-6 6"/>
+                </svg>
+              </div>
+            </div>
+
+            <input
+              type="range"
+              id="ba-slider"
+              min="5"
+              max="95"
+              value="50"
+              aria-label="Сравнение до и после мойки"
+              class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-30"
+            />
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 mt-5 text-xs sm:text-sm text-slate-300">
+            <div class="p-3.5 rounded-xl bg-titan/70 border border-slate-800">
+              <span class="font-bold text-white block mb-1">До: дорожный налёт</span>
+              Соль, реагенты КАД и статическая грязь глушат глянец кузова.
+            </div>
+            <div class="p-3.5 rounded-xl bg-titan/70 border border-slate-800">
+              <span class="font-bold text-sky-400 block mb-1">После: воск и чистота</span>
+              Глубокий блеск, чистые диски и защита от налипания пыли.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="py-14 sm:py-20 border-b border-slate-800/70">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="p-6 sm:p-10 rounded-3xl bg-graphite border border-slate-800">
+          <div class="flex items-center justify-between gap-4 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Подбор за 20 секунд</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Подберите пакет мойки и подарок</h2>
+            </div>
+            <span id="quiz-step-badge" class="px-3 py-1.5 rounded-lg bg-steel text-xs font-bold text-sky-300 whitespace-nowrap">Шаг 1 из 3</span>
+          </div>
+
+          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mb-8">
+            <div id="quiz-progress" class="h-full bg-blue-600 transition-all duration-300" style="width: 33%;"></div>
+          </div>
+
+          <!-- Quiz Step 1 -->
+          <div id="quiz-step-1" class="quiz-step">
+            <h3 class="font-display text-lg font-bold text-white mb-4">Какой у вас автомобиль?</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button type="button" onclick="nextQuizStep(1, 'Седан / Хэтчбек')" class="min-h-[52px] p-4 rounded-xl bg-steel hover:bg-blue-600/25 border border-slate-700 hover:border-sky-400 text-left font-semibold text-white transition-colors">
+                Седан / Хэтчбек
+              </button>
+              <button type="button" onclick="nextQuizStep(1, 'Кроссовер')" class="min-h-[52px] p-4 rounded-xl bg-steel hover:bg-blue-600/25 border border-slate-700 hover:border-sky-400 text-left font-semibold text-white transition-colors">
+                Кроссовер
+              </button>
+              <button type="button" onclick="nextQuizStep(1, 'Внедорожник / Минивэн')" class="min-h-[52px] p-4 rounded-xl bg-steel hover:bg-blue-600/25 border border-slate-700 hover:border-sky-400 text-left font-semibold text-white transition-colors">
+                Внедорожник / Минивэн
+              </button>
+            </div>
+          </div>
+
+          <!-- Quiz Step 2 -->
+          <div id="quiz-step-2" class="quiz-step hidden">
+            <h3 class="font-display text-lg font-bold text-white mb-4">Что сейчас важнее привести в порядок?</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button type="button" onclick="nextQuizStep(2, 'Только кузов и диски')" class="min-h-[52px] p-4 rounded-xl bg-steel hover:bg-blue-600/25 border border-slate-700 hover:border-sky-400 text-left font-semibold text-white transition-colors">
+                Только кузов и диски
+              </button>
+              <button type="button" onclick="nextQuizStep(2, 'Комплекс кузов + салон')" class="min-h-[52px] p-4 rounded-xl bg-steel hover:bg-blue-600/25 border border-slate-700 hover:border-sky-400 text-left font-semibold text-white transition-colors">
+                Комплекс кузов + салон
+              </button>
+              <button type="button" onclick="nextQuizStep(2, 'Убрать пятна и реагенты')" class="min-h-[52px] p-4 rounded-xl bg-steel hover:bg-blue-600/25 border border-slate-700 hover:border-sky-400 text-left font-semibold text-white transition-colors">
+                Убрать пятна и реагенты
+              </button>
+            </div>
+          </div>
+
+          <!-- Quiz Step 3 -->
+          <div id="quiz-step-3" class="quiz-step hidden">
+            <h3 class="font-display text-lg font-bold text-white mb-4">Какой подарок закрепить за вашим номером?</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" onclick="finishQuiz('Чернение резины в подарок')" class="min-h-[56px] p-4 rounded-xl bg-steel hover:bg-blue-600/25 border border-slate-700 hover:border-sky-400 text-left font-semibold text-white transition-colors">
+                Чернение резины (матовый блеск)
+              </button>
+              <button type="button" onclick="finishQuiz('Жидкий воск в подарок')" class="min-h-[56px] p-4 rounded-xl bg-steel hover:bg-blue-600/25 border border-slate-700 hover:border-sky-400 text-left font-semibold text-white transition-colors">
+                Жидкий воск с гидрофобным эффектом
+              </button>
+            </div>
+          </div>
+
+          <!-- Quiz Result -->
+          <div id="quiz-result" class="hidden">
+            <div class="p-5 rounded-2xl bg-titan border border-sky-500/40 mb-5">
+              <div class="text-xs font-bold uppercase tracking-wider text-sky-400 mb-1">Подобранный вариант</div>
+              <p id="quiz-summary" class="text-base sm:text-lg font-bold text-white"></p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <a href="#booking" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition-colors">
+                Перейти к записи с подарком
+              </a>
+              <button type="button" onclick="resetQuiz()" class="inline-flex items-center justify-center min-h-[48px] px-5 rounded-xl bg-steel hover:bg-slate-700 text-slate-200 font-semibold text-sm transition-colors">
+                Пройти заново
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS 4 STEPS -->
+    <section class="py-14 sm:py-20 border-b border-slate-800/70 bg-graphite/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Регламент качества</span>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">Как проходит мойка за 35 минут</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="p-6 rounded-2xl bg-graphite border border-slate-800">
+            <span class="font-display text-3xl font-bold text-sky-400/80">01</span>
+            <h3 class="font-display text-base font-bold text-white mt-3 mb-2">Сбив грязи и 1-я фаза</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Бесконтактная эмульсия растворяет песок и дорожную соль, чтобы не поцарапать лак при контактной мойке.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-graphite border border-slate-800">
+            <span class="font-display text-3xl font-bold text-sky-400/80">02</span>
+            <h3 class="font-display text-base font-bold text-white mt-3 mb-2">2-я фаза и диски</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Нейтральный шампунь с крупнопористой губкой, отдельная кисть для дисков, шильдиков и дверных проёмов.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-graphite border border-slate-800">
+            <span class="font-display text-3xl font-bold text-sky-400/80">03</span>
+            <h3 class="font-display text-base font-bold text-white mt-3 mb-2">Турбосушка и салон</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Продувка замков, зеркал и молдингов тёплым воздухом, уборка салона пылесосом и очистка стёкол без разводов.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-graphite border border-slate-800">
+            <span class="font-display text-3xl font-bold text-sky-400/80">04</span>
+            <h3 class="font-display text-base font-bold text-white mt-3 mb-2">Финиш и приёмка</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Наносим подарочный воск или чернение резины. Вы осматриваете кузов и салон при ярком свете бокса перед оплатой.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" class="py-14 sm:py-20 border-b border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Обратная связь</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-2">Отзывы водителей Петербурга</h2>
+            <p class="text-sm text-slate-300 mt-2 md:hidden">Листайте отзывы свайпом →</p>
+          </div>
+          <div class="flex items-center gap-2.5 self-start sm:self-auto">
+            <button
+              type="button"
+              onclick="scrollCarousel('reviews-carousel', -1)"
+              aria-label="Предыдущий отзыв"
+              class="w-11 h-11 rounded-full bg-steel hover:bg-blue-600 border border-slate-700 flex items-center justify-center text-white transition-colors"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button
+              type="button"
+              onclick="scrollCarousel('reviews-carousel', 1)"
+              aria-label="Следующий отзыв"
+              class="w-11 h-11 rounded-full bg-steel hover:bg-blue-600 border border-slate-700 flex items-center justify-center text-white transition-colors"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="reviews-carousel" class="flex overflow-x-auto snap-x snap-mandatory scrollbar-none gap-5 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0">
+          <article class="snap-start shrink-0 w-[84%] sm:w-[360px] p-6 rounded-2xl bg-graphite border border-slate-800 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-sky-400 mb-3">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <p class="text-sm text-slate-200 leading-relaxed mb-5">
+                «Записался через сайт на 19:00 после работы. Заехал ровно без ожидания, за 35 минут отмыли слякоть с КАД и пропылесосили салон. Чернение резины сделали бесплатно».
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-800">
+              <div class="font-bold text-white text-sm">Алексей Громов</div>
+              <div class="text-xs text-slate-400">Geely Monjaro • Комплекс «Парадокси»</div>
+            </div>
+          </article>
+
+          <article class="snap-start shrink-0 w-[84%] sm:w-[360px] p-6 rounded-2xl bg-graphite border border-slate-800 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-sky-400 mb-3">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <p class="text-sm text-slate-200 leading-relaxed mb-5">
+                «Хорошо продули зеркала и ручки — утром в минус 8 ничего не примёрзло. Понравилось, что стёкла изнутри протёрли без разводов и не навязывали лишних услуг».
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-800">
+              <div class="font-bold text-white text-sm">Екатерина Соколова</div>
+              <div class="text-xs text-slate-400">BMW 3 Series • 2-фазная мойка + воск</div>
+            </div>
+          </article>
+
+          <article class="snap-start shrink-0 w-[84%] sm:w-[360px] p-6 rounded-2xl bg-graphite border border-slate-800 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-sky-400 mb-3">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <p class="text-sm text-slate-200 leading-relaxed mb-5">
+                «Удобный заезд с Московского проспекта. За 40 минут вывели белые солевые разводы с ковролина у водительского сиденья. Цены как в калькуляторе».
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-800">
+              <div class="font-bold text-white text-sm">Дмитрий Волков</div>
+              <div class="text-xs text-slate-400">Kia Sportage • Комплекс + химчистка пола</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING FORM + MAP -->
+    <section id="booking" class="py-14 sm:py-20 border-b border-slate-800/70 bg-graphite/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Form -->
+        <div class="lg:col-span-6 p-6 sm:p-8 rounded-2xl bg-graphite border border-slate-800">
+          <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Онлайн-запись</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-2 mb-2">Забронируйте бокс без очереди</h2>
+          <p class="text-sm text-slate-300 mb-6">
+            Перезвоним за 3 минуты или подтвердим время в мессенджере. Без спама и предоплаты.
+          </p>
+
+          <form id="booking-form" class="space-y-4" novalidate>
+            <div>
+              <label for="client-name" class="block text-sm font-semibold text-slate-200 mb-1.5">Ваше имя</label>
+              <input
+                id="client-name"
+                type="text"
+                placeholder="Например, Михаил"
+                class="w-full min-h-[48px] px-4 rounded-xl bg-titan border border-slate-700 text-white placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-sky-400"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="client-phone" class="block text-sm font-semibold text-slate-200 mb-1.5">Телефон для подтверждения</label>
+              <input
+                id="client-phone"
+                type="tel"
+                inputmode="tel"
+                placeholder="+7 (___) ___-__-__"
+                class="w-full min-h-[48px] px-4 rounded-xl bg-titan border border-slate-700 text-white placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-sky-400"
+                required
+              />
+              <p id="phone-error" class="text-xs text-rose-400 mt-1 hidden">Введите полный номер из 11 цифр.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="client-service" class="block text-sm font-semibold text-slate-200 mb-1.5">Услуга</label>
+                <select
+                  id="client-service"
+                  class="w-full min-h-[48px] px-3.5 rounded-xl bg-titan border border-slate-700 text-white text-base sm:text-sm focus:outline-none focus:border-sky-400"
+                >
+                  <option value="Комплекс «Парадокси» + подарок">Комплекс «Парадокси» + подарок</option>
+                  <option value="2-фазная мойка кузова">2-фазная мойка кузова</option>
+                  <option value="Экспресс-уборка салона">Экспресс-уборка салона</option>
+                  <option value="Очистка дисков + чернение резины">Очистка дисков + чернение резины</option>
+                  <option value="Твёрдый воск + Антидождь">Твёрдый воск + Антидождь</option>
+                </select>
+              </div>
+              <div>
+                <label for="client-gift" class="block text-sm font-semibold text-slate-200 mb-1.5">Подарок к 1-му визиту</label>
+                <select
+                  id="client-gift"
+                  class="w-full min-h-[48px] px-3.5 rounded-xl bg-titan border border-slate-700 text-white text-base sm:text-sm focus:outline-none focus:border-sky-400"
+                >
+                  <option value="Чернение резины в подарок">Чернение резины</option>
+                  <option value="Жидкий воск в подарок">Жидкий воск</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 152-FZ unchecked by default -->
+            <label class="flex items-start gap-3 pt-2 cursor-pointer">
+              <input
+                id="consent-checkbox"
+                type="checkbox"
+                class="mt-0.5 w-5 h-5 rounded accent-blue-600 shrink-0"
+              />
+              <span class="text-xs text-slate-300 leading-relaxed">
+                Я даю согласие на обработку персональных данных в соответствии с
+                <button type="button" onclick="openLegalModal('privacy')" class="text-sky-400 underline hover:text-sky-300">Политикой конфиденциальности (152-ФЗ)</button>
+                и ознакомлен с
+                <button type="button" onclick="openLegalModal('terms')" class="text-sky-400 underline hover:text-sky-300">Пользовательским соглашением</button>.
+              </span>
+            </label>
+
+            <button
+              id="submit-btn"
+              type="submit"
+              disabled
+              class="w-full min-h-[52px] rounded-xl bg-blue-600 hover:bg-blue-500 disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-bold text-base transition-colors"
+            >
+              Записаться и забрать подарок
+            </button>
+
+            <div id="form-success" class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-sm text-emerald-200">
+              Заявка принята! Администратор автомойки «Парадокси» свяжется с вами в течение 3 минут для подтверждения времени.
+            </div>
+          </form>
+        </div>
+
+        <!-- Map & Contacts -->
+        <div id="contacts" class="lg:col-span-6 flex flex-col gap-5">
+          <div class="p-6 sm:p-8 rounded-2xl bg-graphite border border-slate-800">
+            <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Локация и маршрут</span>
+            <h2 class="font-display text-2xl font-bold text-white mt-2 mb-4">Московский проспект, 139</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-slate-200 mb-5">
+              <div class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-sky-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Санкт-Петербург, м. Электросила, удобный заезд со стороны проспекта</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <svg class="w-5 h-5 text-sky-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Ежедневно с 08:00 до 23:00 (последний заезд в 22:20)</span>
+              </div>
+            </div>
+
+            <div id="paradoxy-map" class="w-full h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-700 z-10"></div>
+
+            <div class="flex flex-wrap gap-3 mt-5">
+              <a
+                href="https://yandex.ru/maps/?pt=30.317862,59.879593&z=17&l=map"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-steel hover:bg-slate-700 border border-slate-700 text-white text-sm font-semibold transition-colors"
+              >
+                <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                <span>Открыть в Яндекс.Картах</span>
+              </a>
+              <a
+                href="https://t.me/paradoxy_wash_spb"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-steel hover:bg-slate-700 border border-slate-700 text-white text-sm font-semibold transition-colors"
+              >
+                <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                <span>Написать в Telegram</span>
+              </a>
+              <a
+                href="https://wa.me/78126401939"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-steel hover:bg-slate-700 border border-slate-700 text-white text-sm font-semibold transition-colors"
+              >
+                <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span>Написать в WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-titan py-10 text-slate-300 text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+        <div>
+          <div class="font-display font-bold text-white text-base">Автомойка «Парадокси»</div>
+          <p class="text-slate-400 mt-1">Санкт-Петербург, Московский проспект, 139 • Тел.: +7 (812) 640-19-39</p>
+          <p class="text-slate-400 mt-1">ИП Соколов А. В. • ИНН 781045918234 • ОГРНИП 324784700192841</p>
+        </div>
+        <div class="flex flex-wrap gap-4">
+          <button type="button" onclick="openLegalModal('privacy')" class="text-sky-400 hover:underline min-h-[44px]">Политика конфиденциальности</button>
+          <button type="button" onclick="openLegalModal('terms')" class="text-sky-400 hover:underline min-h-[44px]">Пользовательское соглашение</button>
+          <button type="button" onclick="openLegalModal('cookies')" class="text-sky-400 hover:underline min-h-[44px]">Политика Cookie</button>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400">
+        <span>ХОСТИНГ И БАЗЫ ДАННЫХ — РОССИЙСКАЯ ФЕДЕРАЦИЯ (Ч. 5 СТ. 18 152-ФЗ)</span>
+        <span>© 2026 Автомойка «Парадокси», Санкт-Петербург</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE FLOATING BAR -->
+  <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-graphite/95 backdrop-blur-md border-t border-slate-800 px-3 py-2 flex items-center gap-2">
+    <a href="tel:+78126401939" class="flex-1 min-h-[44px] rounded-xl bg-steel text-white text-xs font-bold flex items-center justify-center gap-1.5">
+      <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Позвонить
+    </a>
+    <a href="https://wa.me/78126401939" target="_blank" rel="noopener noreferrer" class="flex-1 min-h-[44px] rounded-xl bg-steel text-white text-xs font-bold flex items-center justify-center gap-1.5">
+      <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      WhatsApp
+    </a>
+    <a href="#booking" class="flex-[1.3] min-h-[44px] rounded-xl bg-blue-600 text-white text-xs font-bold flex items-center justify-center">
+      Записаться
+    </a>
+  </div>
+
+  <!-- COOKIE BANNER -->
+  <div id="cookie-banner" class="hidden fixed bottom-20 md:bottom-5 left-4 right-4 md:left-auto md:right-5 md:max-w-md z-50 p-4 rounded-2xl bg-graphite border border-slate-700 shadow-2xl">
+    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed mb-3">
+      Мы используем технические и аналитические файлы Cookie для работы калькулятора и онлайн-записи. Подробнее в
+      <button type="button" onclick="openLegalModal('cookies')" class="text-sky-400 underline">Политике Cookie</button>.
+    </p>
+    <button type="button" onclick="acceptCookies()" class="w-full min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold transition-colors">
+      Принять и продолжить
+    </button>
+  </div>
+
+  <!-- LEGAL HUB MODAL (3 TABS) -->
+  <div id="legal-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-3xl max-h-[88vh] rounded-2xl bg-graphite border border-slate-700 flex flex-col overflow-hidden">
+      <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between gap-4">
+        <h3 class="font-display text-base sm:text-lg font-bold text-white">Правовая информация — Автомойка «Парадокси»</h3>
+        <button type="button" onclick="closeLegalModal()" aria-label="Закрыть окно" class="w-10 h-10 rounded-xl bg-steel hover:bg-slate-700 text-white flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="px-4 sm:px-5 pt-3 border-b border-slate-800 flex flex-wrap gap-2">
+        <button type="button" data-legal-tab="privacy" onclick="switchLegalTab('privacy')" class="legal-tab min-h-[44px] px-4 py-2 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 border-sky-400 text-white bg-steel/60">
+          Политика конфиденциальности (152-ФЗ)
+        </button>
+        <button type="button" data-legal-tab="terms" onclick="switchLegalTab('terms')" class="legal-tab min-h-[44px] px-4 py-2 rounded-t-xl text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-white">
+          Соглашение и оферта
+        </button>
+        <button type="button" data-legal-tab="cookies" onclick="switchLegalTab('cookies')" class="legal-tab min-h-[44px] px-4 py-2 rounded-t-xl text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-white">
+          Политика Cookie
+        </button>
+      </div>
+
+      <!-- Content -->
+      <div class="p-5 sm:p-6 overflow-y-auto text-sm text-slate-200 leading-relaxed space-y-4">
+        <div id="tab-privacy" class="legal-content space-y-3">
+          <h4 class="font-bold text-white text-base">1. Оператор персональных данных</h4>
+          <p>Оператором персональных данных является ИП Соколов А. В. (ИНН 781045918234, ОГРНИП 324784700192841), адрес осуществления деятельности: г. Санкт-Петербург, Московский проспект, д. 139.</p>
+          <h4 class="font-bold text-white text-base">2. Состав и цели обработки</h4>
+          <p>Обрабатываются: имя, контактный номер телефона, выбранный класс автомобиля, пакет услуг и параметры заявки. Цель обработки — запись на мойку, подтверждение времени визита, расчёт стоимости услуг и предоставление бонуса при первом посещении.</p>
+          <h4 class="font-bold text-white text-base">3. Локализация, сроки хранения и отзыв согласия</h4>
+          <p>Персональные данные граждан РФ хранятся и обрабатываются на серверах, расположенных на территории Российской Федерации (ч. 5 ст. 18 Федерального закона № 152-ФЗ). Данные хранятся до достижения целей обработки или до отзыва согласия, после чего уничтожаются в течение 30 дней. Отозвать согласие можно по телефону +7 (812) 640-19-39 или письменно по адресу студии; срок ответа и прекращения обработки — до 10 рабочих дней.</p>
+        </div>
+
+        <div id="tab-terms" class="legal-content hidden space-y-3">
+          <h4 class="font-bold text-white text-base">1. Отказ от публичной оферты (ст. 437 ГК РФ)</h4>
+          <p>Информация о ценах, акциях и расчёты в онлайн-калькуляторе носят исключительно информационный и ознакомительный характер и ни при каких условиях не являются публичной офертой по смыслу ст. 437 Гражданского кодекса РФ. Окончательная стоимость и перечень работ фиксируются мастером-приёмщиком в заказ-наряде после осмотра автомобиля в боксе.</p>
+          <h4 class="font-bold text-white text-base">2. Правила бронирования и отмены</h4>
+          <p>Запись удерживается за клиентом в течение 10 минут от назначенного времени. При опоздании более чем на 10 минут бокс может быть передан следующему клиенту с переносом вашей записи на ближайший свободный слот. Подарок (чернение резины или жидкий воск) действует один раз при первом заказе комплексной мойки.</p>
+        </div>
+
+        <div id="tab-cookies" class="legal-content hidden space-y-3">
+          <h4 class="font-bold text-white text-base">1. Какие файлы Cookie используются</h4>
+          <p><strong>Технические Cookie и localStorage:</strong> необходимы для сохранения состояния согласия на использование Cookie, корректной работы калькулятора стоимости и формы записи.</p>
+          <p><strong>Аналитические Cookie:</strong> обезличенные данные о посещениях страниц и работе интерфейса для улучшения скорости загрузки сайта.</p>
+          <h4 class="font-bold text-white text-base">2. Как отключить Cookie</h4>
+          <p>Вы можете в любой момент ограничить или запретить сохранение файлов Cookie в настройках безопасности вашего браузера (Chrome, Safari, Яндекс.Браузер, Firefox). Отключение технических Cookie может повлиять на сохранение выбранных параметров калькулятора.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Carousel scroll helper
+    function scrollCarousel(id, dir) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const step = Math.max(280, Math.round(el.clientWidth * 0.8));
+      el.scrollBy({ left: dir * step, behavior: 'smooth' });
+    }
+
+    // Calculator logic
+    const basePrices = {
+      sedan: { '2phase': 850, complex: 1450 },
+      crossover: { '2phase': 1050, complex: 1750 },
+      suv: { '2phase': 1250, complex: 2050 }
+    };
+    let currentCarClass = 'sedan';
+    let currentPkg = 'complex';
+
+    function updateCalculator() {
+      let total = basePrices[currentCarClass][currentPkg];
+      document.querySelectorAll('.calc-extra:checked').forEach((cb) => {
+        total += Number(cb.dataset.price || 0);
+      });
+      document.getElementById('calc-total').textContent = total.toLocaleString('ru-RU') + ' ₽';
+    }
+
+    document.querySelectorAll('.car-class-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentCarClass = btn.dataset.carClass;
+        document.querySelectorAll('.car-class-btn').forEach((b) => {
+          b.className = 'car-class-btn min-h-[48px] px-3 py-2 rounded-xl border text-xs sm:text-sm font-bold transition-colors bg-steel border-slate-700 text-slate-200 hover:border-slate-500';
+        });
+        btn.className = 'car-class-btn min-h-[48px] px-3 py-2 rounded-xl border text-xs sm:text-sm font-bold transition-colors bg-blue-600 border-blue-500 text-white';
+        updateCalculator();
+      });
+    });
+
+    document.querySelectorAll('.pkg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentPkg = btn.dataset.pkg;
+        document.querySelectorAll('.pkg-btn').forEach((b) => {
+          b.className = 'pkg-btn min-h-[48px] px-4 py-2.5 rounded-xl border text-left transition-colors bg-steel border-slate-700 text-slate-200 hover:border-slate-500';
+        });
+        btn.className = 'pkg-btn min-h-[48px] px-4 py-2.5 rounded-xl border text-left transition-colors bg-blue-600/20 border-sky-400 text-white';
+        updateCalculator();
+      });
+    });
+
+    document.querySelectorAll('.calc-extra').forEach((cb) => {
+      cb.addEventListener('change', updateCalculator);
+    });
+
+    function selectServiceInForm(serviceName) {
+      const sel = document.getElementById('client-service');
+      if (!sel) return;
+      for (const opt of sel.options) {
+        if (opt.value === serviceName) {
+          sel.value = serviceName;
+          return;
+        }
+      }
+      const custom = new Option(serviceName, serviceName, true, true);
+      sel.add(custom);
+    }
+
+    function applyCalcToForm() {
+      const pkgName = currentPkg === 'complex' ? 'Комплекс «Парадокси» + подарок' : '2-фазная мойка кузова';
+      selectServiceInForm(pkgName);
+    }
+
+    // Before / After Slider
+    const baSlider = document.getElementById('ba-slider');
+    const baBefore = document.getElementById('ba-before');
+    const baHandle = document.getElementById('ba-handle');
+    const baContainer = document.getElementById('ba-container');
+    const baBeforeImg = document.getElementById('ba-before-img');
+
+    function syncBeforeImgWidth() {
+      if (baContainer && baBeforeImg) {
+        baBeforeImg.style.width = baContainer.clientWidth + 'px';
+      }
+    }
+    window.addEventListener('resize', syncBeforeImgWidth);
+    syncBeforeImgWidth();
+
+    if (baSlider) {
+      baSlider.addEventListener('input', (e) => {
+        const val = e.target.value + '%';
+        baBefore.style.width = val;
+        baHandle.style.left = val;
+      });
+    }
+
+    // Quiz logic
+    const quizState = { car: '', need: '', gift: '' };
+    function nextQuizStep(step, value) {
+      if (step === 1) quizState.car = value;
+      if (step === 2) quizState.need = value;
+
+      document.getElementById(`quiz-step-${step}`).classList.add('hidden');
+      const next = step + 1;
+      document.getElementById(`quiz-step-${next}`).classList.remove('hidden');
+      document.getElementById('quiz-step-badge').textContent = `Шаг ${next} из 3`;
+      document.getElementById('quiz-progress').style.width = `${next * 33}%`;
+    }
+
+    function finishQuiz(giftValue) {
+      quizState.gift = giftValue;
+      document.getElementById('quiz-step-3').classList.add('hidden');
+      document.getElementById('quiz-result').classList.remove('hidden');
+      document.getElementById('quiz-step-badge').textContent = 'Готово';
+      document.getElementById('quiz-progress').style.width = '100%';
+      document.getElementById('quiz-summary').textContent =
+        `${quizState.car} • ${quizState.need} • Подарок: ${quizState.gift}`;
+
+      const giftSelect = document.getElementById('client-gift');
+      if (giftSelect) giftSelect.value = giftValue;
+    }
+
+    function resetQuiz() {
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-step-1').classList.remove('hidden');
+      document.getElementById('quiz-step-badge').textContent = 'Шаг 1 из 3';
+      document.getElementById('quiz-progress').style.width = '33%';
+    }
+
+    // Phone mask & 152-FZ validation
+    const phoneInput = document.getElementById('client-phone');
+    const consentCheckbox = document.getElementById('consent-checkbox');
+    const submitBtn = document.getElementById('submit-btn');
+    const phoneError = document.getElementById('phone-error');
+    const bookingForm = document.getElementById('booking-form');
+
+    function formatRuPhone(digits) {
+      let clean = digits.replace(/\D/g, '');
+      if (clean.startsWith('8')) clean = '7' + clean.slice(1);
+      if (!clean.startsWith('7')) clean = '7' + clean;
+      clean = clean.slice(0, 11);
+
+      let res = '+7';
+      if (clean.length > 1) res += ' (' + clean.slice(1, 4);
+      if (clean.length >= 4) res += ')';
+      if (clean.length > 4) res += ' ' + clean.slice(4, 7);
+      if (clean.length > 7) res += '-' + clean.slice(7, 9);
+      if (clean.length > 9) res += '-' + clean.slice(9, 11);
+      return res;
+    }
+
+    if (phoneInput) {
+      phoneInput.addEventListener('input', (e) => {
+        const raw = e.target.value.replace(/\D/g, '');
+        if (!raw) {
+          e.target.value = '';
+          return;
+        }
+        e.target.value = formatRuPhone(raw);
+        phoneError.classList.add('hidden');
+      });
+    }
+
+    if (consentCheckbox) {
+      consentCheckbox.checked = false;
+      consentCheckbox.addEventListener('change', () => {
+        submitBtn.disabled = !consentCheckbox.checked;
+      });
+    }
+
+    if (bookingForm) {
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const digits = phoneInput.value.replace(/\D/g, '');
+        if (digits.length !== 11) {
+          phoneError.classList.remove('hidden');
+          phoneInput.focus();
+          return;
+        }
+        if (!consentCheckbox.checked) return;
+
+        document.getElementById('form-success').classList.remove('hidden');
+        bookingForm.reset();
+        consentCheckbox.checked = false;
+        submitBtn.disabled = true;
+      });
+    }
+
+    // Cookie Banner
+    function acceptCookies() {
+      localStorage.setItem('cookie_consent_accepted', 'true');
+      document.getElementById('cookie-banner').classList.add('hidden');
+    }
+
+    if (!localStorage.getItem('cookie_consent_accepted')) {
+      document.getElementById('cookie-banner').classList.remove('hidden');
+    }
+
+    // Legal Hub Modal
+    function openLegalModal(tab) {
+      document.getElementById('legal-modal').classList.remove('hidden');
+      switchLegalTab(tab || 'privacy');
+    }
+
+    function closeLegalModal() {
+      document.getElementById('legal-modal').classList.add('hidden');
+    }
+
+    function switchLegalTab(tab) {
+      document.querySelectorAll('.legal-content').forEach((el) => el.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.legal-tab').forEach((btn) => {
+        const active = btn.dataset.legalTab === tab;
+        btn.className = active
+          ? 'legal-tab min-h-[44px] px-4 py-2 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 border-sky-400 text-white bg-steel/60'
+          : 'legal-tab min-h-[44px] px-4 py-2 rounded-t-xl text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-white';
+      });
+    }
+
+    // Leaflet Map (exact verified coordinates: SPb, Moskovsky pr. 139 -> 59.879593, 30.317862)
+    if (typeof L !== 'undefined') {
+      const map = L.map('paradoxy-map', { attributionControl: false }).setView([59.879593, 30.317862], 16);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19
+      }).addTo(map);
+      L.marker([59.879593, 30.317862]).addTo(map)
+        .bindPopup('<b>Автомойка «Парадокси»</b><br>Московский проспект, 139<br>Ежедневно 08:00–23:00')
+        .openPopup();
+    }
+  </script>
+</body>
+</html>
